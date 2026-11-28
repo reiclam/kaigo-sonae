@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実家1軒の計算書｜転倒対策の総額を計算｜AI介護の備え室</title><meta name="description" content="親の家の転倒対策について、借りるもの・買うもの・まだ買わないものを分けて、実家1軒分の総額を計算します。個人情報なし、ブラウザ内計算。"><link rel="canonical" href="https://kaigo-sonae.reiclam.com/check/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AI介護の備え室"><meta property="og:title" content="実家1軒の計算書｜転倒対策の総額を計算｜AI介護の備え室"><meta property="og:description" content="借りるもの・買うもの・まだ買わないものを分けて、実家1軒分の総額を計算します。"><meta property="og:url" content="https://kaigo-sonae.reiclam.com/check/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AI介護の備え室", "url": "https://kaigo-sonae.reiclam.com/", "publisher": {"@type": "Organization", "name": "レイクラム合同会社", "url": "https://www.reiclam.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"実家1軒、転倒対策を全部やったらいくらかかりますか？","acceptedAnswer":{"@type":"Answer","text":"対策の範囲で変わりますが、夜間動線のセンサーライト（580〜1,480円）、浴室の滑り止めマット（780〜1,980円）など保険外の自費対策は1万円前後から始められます。手すりやスロープは介護保険のレンタル（自己負担1割で月56〜500円程度）を使える場合があります。当サイトの計算書では、借りるもの・買うもの・まだ買わないものを分けて総額の目安を出します。価格は2026年11月28日に楽天市場で確認した範囲です。"}},{"@type":"Question","name":"福祉用具はレンタルと買うの、総額はどっちが安いですか？","acceptedAnswer":{"@type":"Answer","text":"品目と使う期間で変わります。スロープは購入1,573〜7,964円に対し貸与は自己負担1割で月56〜406円程度で、室内用は購入が数年で有利になることが多いです。手すり（置くだけ型）は購入13,200〜16,500円に対し貸与は月200円程度からで、単純計算の分岐は約5年を超えます。ただし貸与には要介護認定とケアプランが必要です。"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX',{anonymize_ip:true});
+function helped(a,e){try{gtag('event','helped_action',Object.assign({site:'kaigo-sonae',action_type:a},e||{}));gtag('event',a,Object.assign({site:'kaigo-sonae'},e||{}))}catch(x){}}</script>
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="logo" href="/">AI介護の備え室</a><nav><a href="/check/">実家1軒の計算書</a><a href="/basho/">場所別の対策</a><a href="/yakan/">夜間トイレ対策</a><a href="/set/">予算別セット</a><a href="/about/">運営者</a></nav></header><main>
+<h1>実家1軒の計算書（無料）</h1>
+<p>親の家の転倒対策を、<strong>借りるもの・買うもの・まだ買わないもの</strong>に分けて、1軒分の総額を計算します。答えはこのブラウザの中だけで表示され、送信されません。名前もメールアドレスも要りません。</p>
+
+<div class="card"><h2>まず4問：家の様子</h2>
+<label>玄関に段差がある（上がり框が高い）</label><select id="a"><option value="0">ない・低い</option><option value="1">ある（10cm以上）</option></select>
+<label>夜、トイレまでの廊下が暗い</label><select id="b"><option value="0">明かりがある</option><option value="1">真っ暗な区間がある</option></select>
+<label>浴室・脱衣所に滑りやすい床やマットがある</label><select id="c"><option value="0">ない</option><option value="1">ある</option></select>
+<label>最近つまずいた・転んだことがある</label><select id="d"><option value="0">ない</option><option value="1">ある</option></select>
+<p><button class="btn2" onclick="step1()">優先順位を見る</button></p><div id="out1"></div></div>
+
+<div class="card" id="step2card" style="display:none"><h2>あと4問で、計算書が出ます</h2>
+<label>住まいの形は</label><select id="e"><option value="own">持ち家</option><option value="rent">賃貸（工事はできない）</option></select>
+<label>親は要介護・要支援の認定を受けていますか</label><select id="f"><option value="1">受けている</option><option value="0">受けていない・分からない</option></select>
+<label>離れて暮らしていて、様子が分からず心配なことがありますか</label><select id="g"><option value="0">同居・近くに住んでいる</option><option value="1">離れていて心配</option></select>
+<label>自費対策の予算の目安は</label><select id="h"><option value="10000">まず1万円まで</option><option value="30000">3万円まで</option><option value="50000">5万円まで</option><option value="999999">決めていない</option></select>
+<p><button class="btn2" onclick="step2()">計算書を作る</button></p></div>
+
+<div id="out2"></div>
+
+<script>
+var yen=function(n){return n.toLocaleString('ja-JP')+'円'};
+function step1(){var s=+a.value+ +b.value+ +c.value+ +d.value;var t='';
+if(s==0){t='今のところ大きなリスク項目はありません。年1回、このチェックで見直してください。あと4問に答えると、認定の有無に応じた「借りる・買う」の計算書も作れます。';}
+else{t='優先順位の目安です：';if(a.value==1)t+='<br>1. 玄関の段差は、転倒が一番起きやすい場所です。';if(b.value==1)t+='<br>・夜間の暗さは、センサーライトで今日から変えられます。';if(c.value==1)t+='<br>・浴室の滑りは、マットの交換が先です。';if(d.value==1)t+='<br>・転倒歴がある場合は、対策と並行して、かかりつけ医・地域包括支援センターへの相談も入れてください。';t+='<br>あと4問に答えると、金額入りの計算書（借りるもの・買うもの・まだ買わないもの）が出ます。';}
+out1.innerHTML='<div class=note>'+t+'</div>';document.getElementById('step2card').style.display='block';helped('check_step1_completed',{score_band:s==0?'none':s<3?'mid':'high'});}
+
+function step2(){
+var certified=f.value==1, rental_home=e.value=='rent', budget=+h.value;
+var buy=[], rent=[], dont=[], notes=[];
+// 夜間動線
+if(b.value==1){buy.push({n:'人感センサーライト（電池式）廊下・ベッド脇',lo:580,hi:1480,u:'https://search.rakuten.co.jp/search/mall/%E4%BA%BA%E6%84%9F%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88+%E9%9B%BB%E6%B1%A0%E5%BC%8F/'});buy.push({n:'人感センサーライト（コンセント式）トイレ前',lo:1080,hi:1480,u:'https://search.rakuten.co.jp/search/mall/%E4%BA%BA%E6%84%9F%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88+%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%88/'});}
+// 玄関段差
+if(a.value==1){
+ if(certified){rent.push({n:'スロープ（介護保険レンタル）',lo:56,hi:406});notes.push('スロープは購入（1,573〜7,964円）と貸与（1割負担で月56〜406円）の分岐が約1〜3年です。長く使う室内用は購入、様子見は貸与が目安です。');}
+ else{buy.push({n:'段差解消スロープ（室内用）',lo:1573,hi:7964,u:'https://search.rakuten.co.jp/search/mall/%E6%AE%B5%E5%B7%AE%E8%A7%A3%E6%B6%88+%E3%82%B9%E3%83%AD%E3%83%BC%E3%83%97+%E5%AE%A4%E5%86%85/'});}
+ buy.push({n:'踏み台（手すりつき）',lo:5590,hi:6990,u:'https://search.rakuten.co.jp/search/mall/%E7%8E%84%E9%96%A2+%E8%B8%8F%E3%81%BF%E5%8F%B0+%E6%89%8B%E3%81%99%E3%82%8A/'});
+ dont.push({n:'置くだけ型の手すり（13,200〜16,500円）',save:13200,why:'段差対策が済んでからでも遅くありません。まずスロープと踏み台で様子を見てください。'});
+}
+// 浴室
+if(c.value==1){buy.push({n:'滑り止めマット（浴室）',lo:780,hi:1980,u:'https://search.rakuten.co.jp/search/mall/%E6%BB%91%E3%82%8A%E6%AD%A2%E3%82%81%E3%83%9E%E3%83%83%E3%83%88+%E6%B5%B4%E5%AE%A4/'});buy.push({n:'吸盤式手すり（浴室・汎用品）',lo:1699,hi:3180,u:'https://search.rakuten.co.jp/search/mall/%E5%90%B8%E7%9B%A4%E5%BC%8F+%E6%89%8B%E3%81%99%E3%82%8A+%E6%B5%B4%E5%AE%A4/'});
+ dont.push({n:'ブランド品の吸盤手すり（9,292〜10,035円）',save:9292,why:'最初は汎用品で十分なことが多いです。外れやすい場合は、その時に買い替えてください。'});
+ if(certified){rent.push({n:'手すり（介護保険レンタル）浴室まわりの相談用',lo:200,hi:200});}
+}
+// 転倒歴
+if(d.value==1){buy.push({n:'転倒防止マット（ベッド脇・玄関）',lo:4895,hi:10450,u:'https://search.rakuten.co.jp/search/mall/%E8%BB%A2%E5%80%92%E9%98%B2%E6%AD%A2%E3%83%9E%E3%83%83%E3%83%88+%E4%BB%8B%E8%AD%B7/'});
+ notes.push('転倒歴がある場合は、道具と並行して、かかりつけ医か地域包括支援センターに一度相談してください。道具では防げない原因（薬・血圧・視力）が混ざることがあります。');
+ dont.push({n:'ポータブルトイレ（4,400〜8,680円）',save:4400,why:'夜の動線に明かりが付いてからでも遅くありません。トイレまで歩けるなら、まず動線の対策が先です。'});
+}
+// 見守り
+if(g.value==1){buy.push({n:'見守りセンサー（通知型・利用料なし）',lo:3210,hi:11440,u:'https://search.rakuten.co.jp/search/mall/%E8%A6%8B%E5%AE%88%E3%82%8A%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC+%E9%AB%98%E9%BD%A2%E8%80%85+%E9%80%9A%E7%9F%A5/'});
+ dont.push({n:'見守りカメラ',save:0,why:'この計算書には入れていません。まずセンサー（通知型）で様子が分かってから、それでも必要な場合に、親と相談して足すものです。'});
+ notes.push('月額制の見守りサービスは年額に直すと大きな金額になります。自治体の見守り事業（無料〜低額）が使えないか、お住まいの自治体で確認してから民間サービスを検討してください。');
+}
+if(rental_home){notes.push('賃貸のため、計算はすべて工事なしでできるものだけで組んでいます。');}
+if(certified){notes.push('レンタル品目は要介護認定とケアプランが前提です。金額は自己負担1割の目安で、担当ケアマネジャーへの確認用として使ってください。');}
+else{notes.push('認定を受けていない場合、福祉用具レンタルは使えません。地域包括支援センターに相談すると、認定の手続きと今すぐできる自費対策を一緒に整理できます。');}
+// 予算で後回し
+var over=[];var kept=[];var run=0;
+buy.slice().sort(function(x,y){return x.lo-y.lo}).forEach(function(it){if(run+it.lo<=budget||budget>900000){kept.push(it);run+=it.lo;}else{over.push(it);}});
+over.forEach(function(it){dont.push({n:it.n+'（'+yen(it.lo)+'〜）',save:it.lo,why:'予算の目安に合わせて、今回は後回しにしました。上の対策が済んでからで大丈夫です。'});});
+buy=kept;
+var blo=0,bhi=0;buy.forEach(function(it){blo+=it.lo;bhi+=it.hi});
+var rlo=0,rhi=0;rent.forEach(function(it){rlo+=it.lo;rhi+=it.hi});
+var save=0;dont.forEach(function(it){save+=it.save||0});
+// 第一声と優先順位
+var first='お母さん・お父さんの家は、この順番で大丈夫です。';
+var prio='まずやるのは、';
+if(b.value==1)prio+='夜のトイレまでの明かりです。暗い動線は、今日から変えられます。';
+else if(a.value==1)prio+='玄関の段差です。転倒が一番起きやすい場所から手をつけます。';
+else if(c.value==1)prio+='浴室の滑り止めです。マットの交換だけでも変わります。';
+else if(d.value==1)prio+='転んだ場所のまわりを安全にすることです。';
+else prio+='年1回の見直しを続けることです。今は大きな対策は要りません。';
+var html='<div class="card"><h2>あなたの実家の計算書</h2><p><strong>'+first+'</strong><br>'+prio+'</p>';
+if(rent.length){html+='<h3>借りるもの（介護保険レンタル・月額の目安）</h3><table><tr><th>品目</th><th>月額（1割負担）</th></tr>';rent.forEach(function(it){html+='<tr><td>'+it.n+'</td><td>'+yen(it.lo)+'〜'+yen(it.hi)+'</td></tr>'});html+='</table><p>合計：月 '+yen(rlo)+'〜'+yen(rhi)+'（目安）</p>';}
+if(buy.length){html+='<h3>買うもの（自費・楽天市場の価格帯）</h3><table><tr><th>品目</th><th>価格帯（税込）</th><th></th></tr>';buy.forEach(function(it){html+='<tr><td>'+it.n+'</td><td>'+yen(it.lo)+'〜'+yen(it.hi)+'</td><td><a href="'+it.u+'" rel="nofollow sponsored" target="_blank">楽天で探す</a></td></tr>'});html+='</table><p><strong>買うものの合計：約'+yen(blo)+'〜'+yen(bhi)+'</strong>（送料は商品により別途）</p>';}
+if(dont.length){html+='<h3>まだ買わないもの</h3><table><tr><th>品目</th><th>理由</th></tr>';dont.forEach(function(it){html+='<tr><td>'+it.n+'</td><td>'+it.why+'</td></tr>'});html+='</table>';if(save>0)html+='<p>今は買わないことで、約'+yen(save)+'〜を急いで使わずに済みます。</p>';}
+notes.forEach(function(n){html+='<div class=note>'+n+'</div>';});
+html+='<h3>親への伝え方（文例）</h3><p>「心配だから付けなさい」ではなく、自分の気持ちとして伝える方が受け入れてもらいやすいです。<br>例：「私が安心したいから、玄関と夜のトイレだけ、先にやらせて。嫌だったら外せばいいから」<br>決めるのは親、という形を残すのがコツです。</p>';
+html+='<h3>帰省1回で終わらせる順番</h3><p>1. 玄関（スロープ・踏み台の設置）→ 2. 夜の動線（センサーライトの設置と点灯確認）→ 3. 浴室（マット交換・手すりの仮付け）→ 4. 残りは写真を撮って持ち帰り、次の帰省までに家族で相談。</p>';
+html+='<p style="font-size:13px;color:#5a6b60">価格の出典：買うものは2026年11月28日に楽天市場で確認した売れ筋商品の価格帯、借りるものはフランスベッド・ダスキンヘルスレントの公開レンタル価格（自己負担1割の目安）です。価格は変わります。リンク先で最新の価格を確認してください。</p>';
+html+='<p><button class="btn2" onclick="window.print()">印刷・保存する</button></p>';
+html+='<div class=note>この計算書は役に立ちましたか？（集計のためだけに使います）<br><button class="btn2" onclick="selfreport(this,\'proceed\')">これで進められそうです</button> <button class="btn2" onclick="selfreport(this,\'dontbuy\')">買わなくていいものも分かりました</button> <button class="btn2" onclick="selfreport(this,\'consult\')">親と相談して決めます</button><span class="srmsg"></span></div>';
+html+='</div>';
+out2.innerHTML=html;helped('calculation_completed',{buy_lo:blo,rent_items:rent.length,buy_items:buy.length,dont_items:dont.length});}
+function selfreport(btn,type){helped('helped_selfreport',{type:type});btn.parentNode.querySelector('.srmsg').textContent=' ありがとうございます。記録しました。';}
+</script>
+
+<div class="card"><h2>判定の根拠（覚え方）</h2>・<strong>レンタル向き</strong>：手すり、スロープ、歩行器、歩行補助つえ、車いす、特殊寝台など。体の状態に合わせて交換でき、メンテナンスも事業者側です。<br>・<strong>購入向き（保険の特定福祉用具販売）</strong>：腰掛便座、入浴補助用具など、他人と共用しにくいもの。<br>・<strong>保険外で買うもの</strong>：センサーライト、滑り止め、見守り機器など。ここが計算書の中心です。<br>※対象品目・自己負担割合・選択制の扱いは、要介護度や品目で異なります。最終確認はケアマネジャー・福祉用具専門相談員へ。</div>
+</main><footer><p><strong>AI介護の備え室</strong>は、レイクラム合同会社が運営する専門メディアです。本サイトにはアフィリエイト広告（PR）が含まれます。</p><p><a href="/about/">運営者・選定基準</a></p><p>個人情報は最小限しか持ちません。計算書では名前・メールアドレス・住所を取得しません（ブラウザ内処理のみ）。</p></footer></body></html>
